@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHIPS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #060B1E;
+    --bg-mid: #0C1A4A;
+    --bg-glow: #142B72;
+    --gold: #F6C511;
+    --gold-soft: #FFDE7A;
+    --paper: #F3EFE2;
+    --grey: #8C97BE;
+    --line: rgba(246, 197, 17, 0.16);
+    --radius: 3px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { height: 100%; }
+
+  body {
+    background:
+      radial-gradient(circle at 12% -10%, rgba(246,197,17,0.10), transparent 45%),
+      radial-gradient(circle at 100% 0%, rgba(20,43,114,0.55), transparent 42%),
+      linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 55%, var(--bg-glow) 100%);
+    background-attachment: fixed;
+    color: var(--paper);
+    font-family: 'Manrope', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* faint circuit grid overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity: 0.4;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  nav, .page, footer { position: relative; z-index: 1; }
+
+  h1, h2, h3, .brand {
+    font-family: 'Chakra Petch', sans-serif;
+  }
+
+  /* ---------- NAV ---------- */
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 40px;
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brand {
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: 0.02em;
+  }
+
+  .brand span { color: var(--gold); }
+
+  .tabs { display: flex; gap: 4px; }
+
+  .tab {
+    background: none;
+    border: 1px solid transparent;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 9px 18px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    color: var(--grey);
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .tab:hover { color: var(--paper); }
+
+  .tab.active {
+    color: var(--gold);
+    border-color: var(--line);
+    background: rgba(246, 197, 17, 0.08);
+    box-shadow: 0 0 18px rgba(246, 197, 17, 0.15);
+  }
+
+  /* ---------- PAGES ---------- */
+  .page { display: none; padding: 60px 40px 100px; max-width: 900px; margin: 0 auto; }
+  .page.active { display: block; }
+
+  /* ---- Org info page ---- */
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    max-width: 14ch;
+    margin-bottom: 10px;
+    text-shadow: 0 0 30px rgba(246, 197, 17, 0.2);
+  }
+
+  .hero .full-name {
+    color: var(--gold);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    margin-bottom: 14px;
+  }
+
+  .hero .tagline {
+    color: var(--grey);
+    font-size: 1.1rem;
+    max-width: 55ch;
+    margin-bottom: 40px;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 24px;
+    padding: 28px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 44px;
+  }
+
+  .fact .value {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  .fact .label {
+    color: var(--grey);
+    font-size: 0.9rem;
+    margin-top: 2px;
+  }
+
+  .about h2 {
+    font-size: 1.4rem;
+    margin-bottom: 14px;
+    color: var(--paper);
+  }
+
+  .about p {
+    max-width: 68ch;
+    margin-bottom: 16px;
+    color: #C3CAE3;
+  }
+
+  .about p + h2 { margin-top: 36px; }
+
+  /* ---- Officers page ---- */
+  .page-header {
+    margin-bottom: 32px;
+  }
+
+  .page-header h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .page-header p {
+    color: var(--grey);
+  }
+
+  /* ---- Officers flowchart ---- */
+  .org { display: flex; flex-direction: column; align-items: center; }
+
+  .node {
+    background: rgba(12, 26, 74, 0.85);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 14px 22px;
+    min-width: 200px;
+    text-align: center;
+    box-shadow: 0 0 18px rgba(246, 197, 17, 0.12);
+  }
+
+  .node .role {
+    font-family: 'Chakra Petch', sans-serif;
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .node .name { font-weight: 600; margin-top: 4px; }
+  .node .year { color: var(--grey); font-size: 0.85rem; }
+
+  .vline { width: 1px; height: 28px; background: var(--gold); opacity: 0.6; }
+
+  .branch { display: flex; justify-content: center; list-style: none; }
+
+  .branch li { position: relative; padding: 28px 10px 0; }
+
+  .branch li::before,
+  .branch li::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 28px;
+    border-top: 1px solid rgba(246, 197, 17, 0.6);
+  }
+  .branch li::before { right: 50%; }
+  .branch li::after { left: 50%; border-left: 1px solid rgba(246, 197, 17, 0.6); }
+  .branch li:first-child::before { border-top: 0; }
+  .branch li:last-child::after { border-top: 0; }
+  .branch li:only-child::before { display: none; }
+
+  /* ---- Officers: full chart additions ---- */
+  #officers { max-width: 1040px; }
+  .node { min-width: 170px; padding: 12px 14px; }
+  .node .role { font-size: 0.72rem; }
+  .node .name { font-size: 0.92rem; }
+  .vline.short { height: 14px; }
+  .stack { display: flex; flex-direction: column; align-items: center; }
+  .stack.plain { gap: 10px; }
+  .tier {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grey);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 16px;
+  }
+  .media-box {
+    width: 100%;
+    max-width: 880px;
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--gold);
+    border-radius: var(--radius);
+    background: rgba(12, 26, 74, 0.6);
+    padding: 18px;
+  }
+  .media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+  }
+  .chip {
+    text-align: center;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  /* ---- Home / landing ---- */
+  .landing {
+    min-height: 62vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .landing-logo { width: 130px; height: auto; margin-bottom: 18px; filter: drop-shadow(0 0 24px rgba(246,197,17,0.3)); }
+  .landing h1 { font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 700; text-shadow: 0 0 30px rgba(246,197,17,0.2); }
+  .landing-full { color: var(--gold); font-size: 1rem; font-weight: 500; margin-top: 6px; }
+  .landing-school { color: var(--grey); font-size: 0.9rem; margin-top: 4px; }
+  .landing-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 28px; }
+  .btn {
+    background: rgba(246, 197, 17, 0.06);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 11px 22px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover { background: rgba(246, 197, 17, 0.16); box-shadow: 0 0 18px rgba(246, 197, 17, 0.25); }
+  .float-logo {
+    position: fixed;
+    right: -14px;
+    top: 28%;
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    z-index: 2;
+    animation: floaty 4s ease-in-out infinite;
+    box-shadow: 0 0 18px rgba(246, 197, 17, 0.3);
+  }
+  @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+  footer {
+    text-align: center;
+    padding: 30px;
+    color: var(--grey);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 18px 20px; }
+    .page { padding: 40px 20px 80px; }
+    .branch { flex-direction: column; align-items: center; }
+    .branch li { padding: 0; }
+    .branch li::after { display: none; }
+    .branch li::before {
+      position: static; display: block; width: 1px; height: 20px;
+      border: 0 !important; background: rgba(246, 197, 17, 0.6); margin: 0 auto;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand" data-go="home" style="cursor:pointer">CH<span>IPS</span></div>
+  <div class="tabs">
+    <button class="tab" data-page="info">Info</button>
+    <button class="tab" data-page="officers">Chart</button>
+  </div>
+</nav>
+
+<!-- ============ HOME / LANDING ============ -->
+<section class="page active" id="home">
+  <div class="landing">
+    <img class="landing-logo" src="chips-logo.png" alt="CHIPS logo">
+    <h1>CHIPS</h1>
+    <p class="landing-full">Computer Hardware Interfacing and Programming Society</p>
+    <p class="landing-school">National College of Science &amp; Technology</p>
+    <div class="landing-btns">
+      <button class="btn" data-go="info">View Info</button>
+      <button class="btn" data-go="officers">View Officers Chart</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAGE 1: ORGANIZATION INFO ============ -->
+<!-- Edit everything inside this section: name, tagline, facts, about text -->
+<section class="page" id="info">
+  <div class="hero">
+    <h1>CHIPS</h1>
+    <p class="full-name">Computer Hardware Interfacing and Programming Society</p>
+    <p class="tagline">[One or two sentence tagline or mission statement goes here — what the org is and who it's for.]</p>
+  </div>
+
+  <div class="facts">
+    <div class="fact">
+      <div class="value">[Year]</div>
+      <div class="label">Founded</div>
+    </div>
+    <div class="fact">
+      <div class="value">[#]</div>
+      <div class="label">Members</div>
+    </div>
+    <div class="fact">
+      <div class="value">NCST</div>
+      <div class="label">College / Department</div>
+    </div>
+  </div>
+
+  <div class="about">
+    <h2>About Us</h2>
+    <p>[Paragraph describing the organization: what it does, when it meets, and what it offers members. Replace this placeholder text with the real description.]</p>
+    <p>[Optional second paragraph — background, history, or achievements.]</p>
+
+    <h2>Our Goals</h2>
+    <p>[List or describe the organization's mission and objectives here.]</p>
+  </div>
+</section>
+
+<!-- ============ PAGE 2: OFFICERS FLOWCHART ============ -->
+<section class="page" id="officers">
+  <div class="page-header">
+    <h1>Current Officers</h1>
+    <p>A.Y. 2026–2027</p>
+  </div>
+
+  <!-- Flowchart, top to bottom. Each <li> in a row is one column; copy a block to add someone -->
+  <div class="org">
+    <div class="node"><div class="role">Adviser</div><div class="name">Carl Anthony Calaycay</div></div>
+    <div class="vline"></div>
+    <div class="node"><div class="role">President</div><div class="name">Jochelle Rose Melor</div></div>
+
+    <div class="vline"></div>
+    <div class="tier">Vice Presidents</div>
+    <div class="vline"></div>
+    <ul class="branch">
+      <li><div class="stack">
+          <div class="node"><div class="role">Vice President (Internal)</div><div class="name">Maria Sarah Rebate</div></div>
+        </div></li>
+      <li><div class="stack">
+          <div class="node"><div class="role">Vice President (External)</div><div class="name">Rodrigo Galauran Jr.</div></div>
+        </div></li>
+    </ul>
+
+    <div class="vline"></div>
+    <div class="tier">Executive Board</div>
+    <div class="vline"></div>
+    <ul class="branch">
+      <li><div class="stack">
+          <div class="node"><div class="role">Secretary</div><div class="name">Erika Roncesvalles</div></div>
+          <div class="vline short"></div>
+          <div class="node"><div class="role">Assistant Secretary</div><div class="name">Cheizheia Anne Rosales</div></div>
+        </div></li>
+      <li><div class="stack">
+          <div class="node"><div class="role">Treasurer</div><div class="name">Donal Raymond Walter</div></div>
+          <div class="vline short"></div>
+          <div class="node"><div class="role">Assistant Treasurer</div><div class="name">Josh Angelo Cruz</div></div>
+        </div></li>
+      <li><div class="stack">
+          <div class="node"><div class="role">Auditor</div><div class="name">Cassandra Juliana Casibu</div></div>
+          <div class="vline short"></div>
+          <div class="node"><div class="role">Assistant Auditor</div><div class="name">Dwayne Cedric Rico</div></div>
+        </div></li>
+      <li><div class="stack">
+          <div class="node"><div class="role">Business Manager</div><div class="name">Adriean Espiritu</div></div>
+        </div></li>
+    </ul>
+
+    <div class="vline"></div>
+    <div class="tier">Directors</div>
+    <div class="vline"></div>
+    <ul class="branch">
+      <li><div class="stack">
+          <div class="node"><div class="role">Director for Operations</div><div class="name">Asley Kerby Montejo</div></div>
+        </div></li>
+      <li><div class="stack">
+          <div class="node"><div class="role">Director for Publications</div><div class="name">Misty Daena Salvador</div></div>
+        </div></li>
+      <li><div class="stack">
+          <div class="node"><div class="role">Director for Editorial</div><div class="name">Princess Ericka Gerobin</div></div>
+        </div></li>
+    </ul>
+
+    <div class="vline"></div>
+    <div class="tier">Officers</div>
+    <div class="vline"></div>
+    <ul class="branch">
+      <li><div class="stack">
+          <div class="node"><div class="role">Public Relations Officer 1</div><div class="name">Lino Vincent Dela Cruz</div></div>
+        </div></li>
+      <li><div class="stack">
+          <div class="node"><div class="role">Public Relations Officer 2</div><div class="name">Eldrin Joaquin Sison</div></div>
+        </div></li>
+      <li><div class="stack">
+          <div class="node"><div class="role">Sergeant-at-Arms</div><div class="name">Paolo Emmanuel Austria</div></div>
+        </div></li>
+    </ul>
+
+    <div class="vline"></div>
+    <div class="tier">Year Representatives</div>
+    <div class="vline"></div>
+    <ul class="branch">
+      <li><div class="stack plain">
+          <div class="node"><div class="role">1st Year Rep.</div><div class="name">Amber Cassie Eliang</div></div>
+          <div class="node"><div class="role">1st Year Rep.</div><div class="name">Clent Ravinn Flores</div></div>
+          <div class="node"><div class="role">1st Year Rep.</div><div class="name">Cristan Isaiah Colon</div></div>
+        </div></li>
+      <li><div class="stack plain">
+          <div class="node"><div class="role">2nd Year Rep.</div><div class="name">Kurtney Thea Celo</div></div>
+          <div class="node"><div class="role">2nd Year Rep.</div><div class="name">James Barco</div></div>
+        </div></li>
+      <li><div class="stack plain">
+          <div class="node"><div class="role">3rd Year Rep.</div><div class="name">Alexander Jhames Hernandez</div></div>
+          <div class="node"><div class="role">3rd Year Rep.</div><div class="name">Allain Basilio</div></div>
+        </div></li>
+      <li><div class="stack plain">
+          <div class="node"><div class="role">4th Year Rep.</div><div class="name">Hannah Charrise Pegarido</div></div>
+          <div class="node"><div class="role">4th Year Rep.</div><div class="name">Benjamin Lawrence Lumapas</div></div>
+        </div></li>
+    </ul>
+
+    <div class="vline"></div>
+    <div class="tier">CHIPS Media</div>
+    <div class="vline"></div>
+    <div class="media-box">
+      <div class="media-grid">
+        <div class="chip">Alessandra Nicole De Guzman</div>
+        <div class="chip">Klein Gabriel Panaligan</div>
+        <div class="chip">Shin Martin Crisologo</div>
+        <div class="chip">Christina Jelica Madrid</div>
+        <div class="chip">Prince Michael Conol</div>
+        <div class="chip">Rhenz Rhenier Paulo</div>
+        <div class="chip">Shane Ayezza Salitorno</div>
+        <div class="chip">Tisha Nicole Orioste</div>
+        <div class="chip">Trixie Dianne Cala</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<img class="float-logo" src="chips-logo.png" alt="">
+
+<footer>
+  CHIPS &middot; [Contact email or social handle]
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const pages = document.querySelectorAll('.page');
+
+  function show(id) {
+    pages.forEach(p => p.classList.toggle('active', p.id === id));
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.page === id));
+    window.scrollTo(0, 0);
+  }
+
+  tabs.forEach(tab => tab.addEventListener('click', () => show(tab.dataset.page)));
+  document.querySelectorAll('[data-go]').forEach(el =>
+    el.addEventListener('click', () => show(el.dataset.go)));
+</script>
+
+</body>
+</html>
